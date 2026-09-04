@@ -261,9 +261,24 @@ description: >
 ### 技術執行：讀取 pptx 技能的技術文件
 ```bash
 # 讀 PptxGenJS 完整 API 指南（路徑依你的環境，例如：）
-cat ~/.claude/skills/pptx/pptxgenjs.md 2>/dev/null \
-  || cat ~/.claude-skills/pptx/pptxgenjs.md
+# 若環境有 pptx 技能文件就讀；沒有也沒關係，直接依下方最小速查寫 PptxGenJS，不要因為找不到檔案而中止
+cat ~/.claude/skills/pptx/pptxgenjs.md 2>/dev/null || cat ~/.claude-skills/pptx/pptxgenjs.md 2>/dev/null || echo "（無 pptx 技能文件，改用內嵌速查）"
 ```
+
+**PptxGenJS 最小速查（無外部文件時用這個）**
+```js
+const pptxgen = require("pptxgenjs");
+const pptx = new pptxgen();
+pptx.layout = "LAYOUT_16x9";               // 10 x 5.625 吋
+const s = pptx.addSlide();
+s.background = { color: "F7F5F0" };
+s.addText("標題", { x:0.5, y:0.4, w:9, h:0.8, fontSize:32, bold:true, fontFace:"Microsoft JhengHei", color:"1F2A2E" });
+s.addShape(pptx.ShapeType.rect, { x:0.5, y:1.4, w:4, h:2, fill:{ color:"DFE9E4" }, line:{ color:"2F5D50" } });
+s.addTable([["項目","說明"],["A","…"]], { x:5, y:1.4, w:4.5, colW:[1.5,3], fontSize:14, border:{ pt:0.5, color:"CCCCCC" } });
+s.addImage({ path:"img.png", x:0.5, y:3.6, w:2, h:1.5 });
+pptx.writeFile({ fileName:"deck.pptx" });
+```
+
 
 遵循 pptx 技能規範，套用林長揚 #1 文字比例（55/34/21/13）：
 
@@ -385,5 +400,5 @@ foreach($w in "H","B","M"){ $f="GenSekiGothic2TW-$w.otf"; if(-not(Test-Path "$T\
 | 項目 | 說明 |
 |------|------|
 | 理論 | SOIL 六引擎已完整內含於上方各引擎章節（本技能自足，無外部理論檔依賴）|
-| 技術 | PptxGenJS API → 讀 pptx 技能的 `pptxgenjs.md` |
+| 技術 | PptxGenJS API → 讀 pptx 技能的 `pptxgenjs.md`，沒有就用內嵌速查 |
 | 視覺 | 8 種各科通用教學版型，全部 PptxGenJS 原生、零金鑰 |
